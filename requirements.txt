@@ -2,5 +2,5 @@ aiogram>=3.20,<4
 rapidfuzz>=3.0
 safetext==0.3.3
 openpyxl>=3.1,<4
-matplotlib>=3.11,<4
+matplotlib>=3.11.2,<4
 numpy>=2.0
