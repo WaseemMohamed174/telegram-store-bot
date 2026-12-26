@@ -1,0 +1,27 @@
+{"schema_version":2,"diagram_type":"workflow","layout":{"mode":"auto"},
+"meta":{"title":"رحلة الطلب في بوت المتجر","locale":"en","output":"order-workflow.html","quality_profile":"showcase","feedback_links":false,
+ "legend":{"entries":{"frontend":{"label":"العميل"},"backend":{"label":"البوت"},"database":{"label":"قاعدة البيانات"},"security":{"label":"رفض / إلغاء"},"external":{"label":"فريق المتجر"}}}},
+"lanes":[{"id":"client","label":"العميل"},{"id":"bot","label":"البوت"},{"id":"staff","label":"فريق المتجر"},{"id":"ex","label":"رفض وإلغاء","variant":"exception"}],
+"mainPath":["browse","cart","pay","order","approve","deliver","done"],
+"nodes":[
+{"id":"browse","lane":"client","type":"frontend","label":"تصفح المنتجات","sublabel":"فئات وبحث وعروض"},
+{"id":"cart","lane":"client","type":"frontend","label":"السلة","sublabel":"سلال متعددة وكوبون"},
+{"id":"pay","lane":"client","type":"frontend","label":"الدفع والعنوان","sublabel":"تسجيل أولًا لو جديد"},
+{"id":"order","lane":"bot","type":"database","label":"إنشاء الطلب","sublabel":"pending"},
+{"id":"approve","lane":"staff","type":"external","label":"مراجعة الطلب","sublabel":"جروب الإدارة"},
+{"id":"deliver","lane":"staff","type":"external","label":"التجهيز والتوصيل","sublabel":"approved"},
+{"id":"done","lane":"bot","type":"backend","label":"طلب مكتمل","sublabel":"completed + تقييم"},
+{"id":"nocredit","lane":"ex","type":"security","label":"الشراء متوقف","sublabel":"الكريدت خلص"},
+{"id":"cancel","lane":"ex","type":"security","label":"طلب ملغي","sublabel":"cancelled"}
+],
+"edges":[
+{"from":"browse","to":"cart","label":"إضافة","variant":"emphasis"},
+{"from":"cart","to":"pay","label":"إتمام","variant":"emphasis"},
+{"from":"pay","to":"order","label":"تأكيد","variant":"emphasis"},
+{"from":"order","to":"approve","label":"إشعار","variant":"emphasis"},
+{"from":"approve","to":"deliver","label":"موافقة","variant":"emphasis"},
+{"from":"deliver","to":"done","label":"تم التسليم","variant":"emphasis"},
+{"from":"pay","to":"nocredit","label":"لا يوجد رصيد","variant":"security","role":"error"},
+{"from":"approve","to":"cancel","label":"رفض","variant":"security","role":"error"},
+{"from":"deliver","to":"cancel","label":"إلغاء","variant":"security","role":"error"}
+]}
